@@ -115,4 +115,14 @@ Describes unassigned [Master, Dependent, and Inset Images](./definitions) output
 ### Attributes
 
 - "geometry" : A [Bounding Box JSON](#boundingbox). The location of the Master Image in the Figure. 
-- "classification" : A string. The type of image. One of: Parent, Microscopy, Diffraction, Graph, Illustration, Photo, or Unclear. 
+- "classification" : A string. The type of image. One of: Parent, Microscopy, Diffraction, Graph, Illustration, Photo, or Unclear.
+
+## EXSCLAIM JSON <a name="exsclaim"></a>
+
+### Description
+
+Main result of running the EXSCLAIM Pipeline. A dictionary mapping figure names to their respective [Figure JSONs](#figure).
+
+### Attributes
+
+- <figure_name> : An key for each image where its value is the respective Figure JSON
