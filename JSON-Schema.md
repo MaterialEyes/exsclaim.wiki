@@ -1,0 +1,118 @@
+# Overview 
+The output of the EXSCLAIM! pipeline is an EXSCLAIM JSON which presents data extracted from open, peer-reviewed journals in an organized structure. This structure maps Figure names to their respective Figure JSONs. In each Figure JSON, there is an attribute "Master Images" that maps to Master Image JSON representing each Master Image in the figure. Each Figure JSON also contains metadata and an "unassigned" attribute containing all figure components that have not been organized into a master image. 
+
+## Coordinate JSON <a name="coordinate"></a>
+
+### Description
+
+Describes a specific pixel in an image, located "x" pixels from the left of the image and "y" pixels from the top.
+
+### Attributes
+
+- "x" : An integer. The number of pixels from the left of the image to the specified coordinate.
+- "y" : An integer. The number of pixels from the left of the image to the specified coordinate.
+
+## Bounding Box JSON <a name="boundingbox"></a>
+
+### Description
+
+Describes a bounding box (a rectangle) on an image as a list of its four corners. Note that the sides of this bounding box must be parallel to the sides of the image. 
+
+### Attributes
+ 
+No attributes. Is a list of [Coordinate JSONs](#coordinate)
+
+## Label JSON <a name="label"></a>
+
+### Description
+
+Describes either a Subfigure Label or Scale Bar Label by giving its location and contents within the Figure. 
+
+### Attributes
+
+- "text" : A string. The text of the label. Often something like "(a)" for Subfigure Labels and "10 nm" for Scale Bar Labels. 
+- "geometry" : A [Bounding Box JSON](#boundingbox) describing the location of the label.
+- "guesses" : (optional) A list of strings. The [Text Recognition Model's](./text) next best guesses for the text content of the Label
+
+## Scale Bar JSON <a name="scalebar"></a>
+
+### Description
+
+Describes both a [Scale Bar Label](./definitions) and the [Scale Bar Line](./definitions) it describes.
+
+### Attributes
+
+- "label" : A [Label JSON](#label). The Scale Bar Label, usually an integer and a unit of measurement. 
+- "geometry" : A [Bounding Box JSON](#boundingbox). The Scale Bar Line.
+
+## Child Image JSON <a name="childimage"></a>
+
+### Description
+
+A [Child Image](./definitions) (any individual image without its own highest order Subfigure Label i.e. a Dependent or Inset Image) contained within the Figure in question described by its location, label, scale bar, and classification. 
+
+### Attributes
+
+- "label" : (optional) A [Label JSON](#label). The Subfigure Label, usually a single letter or number optionally surrounded by parenthesis. 
+- "geometry" : A [Bounding Box JSON](#boundingbox). The location of the Subfigure in the Figure. 
+- "scale bar" : (optional) A [Scale Bar JSON](#scalebar). Describes the Scale Bar contained within the Subfigure. 
+- "classification" : A string. The type of image. One of: Microscopy, Diffraction, Graph, Illustration, Photo, or Unclear. 
+
+## Master Image JSON <a name="masterimage"></a>
+
+### Description
+
+A [Master Image](./definitions#master) (the largest “super” image clearly associated with the neighboring highest order Subfigure Label that captures all images/subfigures the Subfigure label refers to) contained within the Figure. Fully described by its [Child Images](#childimages), image type, component Scale Bars, Labels, and associated caption. 
+
+### Attributes
+- "label" : (optional) A [Label JSON](#label). The Subfigure Label, usually a single letter or number optionally surrounded by parenthesis.
+- "geometry" : A [Bounding Box JSON](#boundingbox). The location of the Master Image in the Figure. 
+- "scale bar" : (optional) A [Scale Bar JSON](#scalebar). Describes the Scale Bar contained within the Subfigure. 
+- "classification" : A string. The type of image. One of: Parent, Microscopy, Diffraction, Graph, Illustration, Photo, or Unclear. 
+- "inset images" : (optional) A list of [Child Image JSONs](#childimage). All [Inset Images](./definitions) contained within the Master Image. 
+- "dependent images" : (optional) A list of [Child Image JSONs](#childimage). All [Dependent Images](./definitions) contained within the Master Image. Note: this list should only be filled if "classification" is "Parent".
+- "caption" : (optional) A string. The caption chunk from the Figure's article describing the Master Image. 
+
+## Figure JSON <a name="figure"></a>
+
+### Description
+
+Contains all known information about a given [Figure](./definitions). Includes metadata, all [Master Images](#masterimage), and all unassigned objects. 
+
+### Attributes
+
+- "article url" : A string. URL to the article from which the figure came. 
+- "journal" : A string. Name of the journal in which the figure appeared. 
+- "article title" : A string. Title of the figure's article. 
+- "full caption" : A string. The full caption describing the figure. 
+- "name" : A string. The name of the figure. The [scraper](./scraper) package initializes the name as the article name concatenated with "_fig{i}" where {i} means it was the ith figure scraped from the article. 
+- "url" : A string. URL to the figure.
+- "master images" : A list of [Master Image JSONs](#masterimage). Contains all master images that compose the figure. These are extracted from the "unassigned" attribute in the [cluster module](./cluster). 
+- "unassigned" : An [Object JSON](#object). Contains all objects the [object detection package](./objects) found.  
+
+## Object JSON <a name="object"></a>
+
+### Description
+
+Contains all objects detected by the [object detector](./objects). [Objects](./definitions) include Master Image, Dependent Image, Inset Image, Subfigure Label, Scale Bar Label, Scale Bar Line, and Scale Bar (only included after [cluster](./cluster) pairs Scale Bar Lines with Scale Bar Labels). Each of these objects are represented as JSONs including their classification (if an image), text (if a label) and location (as "geometry" attribute). 
+
+### Attributes
+
+- "Master Image" : A list of [Image JSONs](#image). 
+- "Inset Image" : A list of [Image JSONs](#image). 
+- "Dependent Image" : A list of [Image JSONs](#image). 
+- "Subfigure Label" : A list of [Label JSONs](#label). 
+- "Scale Bar Label" : A list of [Label JSONs](#label).
+- "Scale Bar Line" : A list of [Bounding Box JSONs](#boundingbox).
+
+
+## Image JSON <a name="image"></a>
+
+### Description
+
+Describes unassigned [Master, Dependent, and Inset Images](./definitions) output from the [object detector](./objects)
+
+### Attributes
+
+- "geometry" : A [Bounding Box JSON](#boundingbox). The location of the Master Image in the Figure. 
+- "classification" : A string. The type of image. One of: Parent, Microscopy, Diffraction, Graph, Illustration, Photo, or Unclear. 
