@@ -126,3 +126,30 @@ Main result of running the EXSCLAIM Pipeline. A dictionary mapping figure names 
 ### Attributes
 
 - <figure_name> : An key for each image where its value is the respective Figure JSON
+
+## Search Query JSON <a name="searchquery"></a>
+
+### Description
+
+Inner portion of [Query JSON](#query). Defines specific search terms. 
+
+### Attributes
+
+- "search_field_<n>" : A dict with two attributes -- "term", a string to be searched primarily and "synonyms", a list of strings to be alternatively searched. 
+
+## Query JSON <a name="query"></a>
+
+### Description
+
+User input to define parameters of desired article search. 
+
+### Attributes
+
+- "name" : A string. User defined name of search.
+- "journal_family" : A string. Journal family to search from. Current options: "nature", "rsc"
+- "maximum_scraped" : An integer. Maximum number of articles to scrape. 
+- "sortby" : A string. How to sort or rank which articles to scrape first. Options are "relevant" and "recent"
+- "query" : A [Search Query JSON](#searchquery).
+- "results_dir" : A string. Desired path to results directory.
+- "save_format" : A list of strings. A list of desired save formats. Options include: "mongo" for saving to mongo database, "csv" for saving to a csv, "save_figures" for saving all figures as images. 
+- "mongo_connection" : (optional) A string. URL to mongo database, if one is being used. 
