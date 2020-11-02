@@ -153,6 +153,6 @@ User input to define parameters of desired article search.
 - "sortby" : A string. How to sort or rank which articles to scrape first. Options are "relevant" and "recent"
 - "query" : A [Search Query JSON](#searchquery).
 - "results_dir" : A string. Desired path to results directory.
-- "save_format" : A list of strings. A list of desired save formats. Options include: "mongo" for saving to mongo database, "csv" for saving to a csv, "save_figures" for saving all figures as images. 
+- "save_format" : A list of strings. A list of desired save formats. Options include: "mongo" for saving to mongo database, "csv" for saving to a csv, "save_subfigures" for saving all subfigures as images. 
 - "mongo_connection" : (optional) A string. URL to mongo database, if one is being used.
 - "open" : A boolean. True if only open access results are desired.
