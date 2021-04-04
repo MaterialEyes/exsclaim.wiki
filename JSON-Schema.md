@@ -152,7 +152,7 @@ User input to define parameters of desired article search.
 - "maximum_scraped" : An integer. Maximum number of articles to scrape. 
 - "sortby" : A string. How to sort or rank which articles to scrape first. Options are "relevant" and "recent"
 - "query" : A [Search Query JSON](#searchquery).
-- "results_dir" : A string (optional). Directory to put results in. If left empty, results will go to /path/to/exsclaim/extracted/<name>. If supplied, results will go to <results_dir>/<name>.
+- "results_dir" : A string (optional). Directory to put results in. If left empty, results will go to /path/to/exsclaim/extracted/\<name>. If supplied, results will go to <results_dir>/\<name>.
 - "save_format" : A list of strings. A list of desired save formats. Options include: 
     - "mongo" for saving to mongo database
     - "csv" for saving to a csv
