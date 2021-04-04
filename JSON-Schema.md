@@ -152,13 +152,14 @@ User input to define parameters of desired article search.
 - "maximum_scraped" : An integer. Maximum number of articles to scrape. 
 - "sortby" : A string. How to sort or rank which articles to scrape first. Options are "relevant" and "recent"
 - "query" : A [Search Query JSON](#searchquery).
-- "results_dir" : A string. Desired path to results directory.
+- "results_dir" : A string (optional). Directory to put results in. If left empty, results will go to /path/to/exsclaim/extracted/<name>. If supplied, results will go to <results_dir>/<name>.
 - "save_format" : A list of strings. A list of desired save formats. Options include: 
     - "mongo" for saving to mongo database
     - "csv" for saving to a csv
-    - "postgres" for saving to postgres database
+    - "postgres" for saving to postgres database (also saves to csv)
     - "visualize" for saving a visualization of the resulting subfigures
     - "boxes" for saving figures with bounding boxes drawn.
     - "save_subfigures" for saving all subfigures as images. 
 - "mongo_connection" : (optional) A string. URL to mongo database, if one is being used.
 - "open" : A boolean. True if only open access results are desired.
+- "logging" : A list of at most two strings. If "print" is in the list, logging information will print to stdout (the terminal usually). The other string is, optionally, a file to save logging information to. 
