@@ -1,5 +1,5 @@
 # Installing EXSCLAIM
-There are multiple ways to use EXSCLAIM. If you wish to develop or modify the source code, see [Git Clone](#gitclone) installation instructions. If you simply wish to utilize the package, see the [Pip](#pip) installation instructions. For utilizing EXSCLAIM's User Interface (which is useful if you want to avoid writing any code or want an easy to way to view results), see [[UI|User Interface]] instructions. 
+There are multiple ways to use EXSCLAIM. If you wish to develop or modify the source code, see [Git Clone](#git-clone) installation instructions. If you simply wish to utilize the package, see the [Pip](#pip) installation instructions. For utilizing EXSCLAIM's User Interface (which is useful if you want to avoid writing any code or want an easy to way to view results), see [[UI|User Interface]] instructions. 
 If you run into errors, please check [[Troubleshooting|Troubleshooting]]
 
 ## Requirements
@@ -19,7 +19,7 @@ To install for development, run the following commands (it is recommended to run
 ```
 git clone https://github.com/MaterialEyes/exsclaim.git
 cd exsclaim
-pip setup.py install
+python setup.py install
 python -m spacy download en_core_web_sm
 ```
 
