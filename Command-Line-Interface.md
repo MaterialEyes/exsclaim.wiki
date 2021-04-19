@@ -47,16 +47,3 @@ To test exsclaim, try:
 $ exsclaim test
 ```
 This will run a few simple tests. If the last test fails, your installation may still be correct. This test compares a resulting exsclaim.json against a reference and minor differences (between floats, OS specific paths, or spacy version specific caption predictions) are okay. 
-
-
-```
-$ exsclaim view
-```
-Then navigate to your preferred web browser and go to http://127.0.0.1:8000/
-
-## Troubleshooting
-
-If you get an error like `django.db.utils.ProgrammingError: permission denied for relation django_migrations` or `psycopg2.OperationalError: fe_sendauth: no password supplied`, your default postgres user probably requires a password. Create a file like [database.ini]() with the correct information. Now try:
-```
-$ exsclaim view --configuration /path/to/your_configuration.ini
-```
