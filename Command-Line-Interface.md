@@ -16,7 +16,7 @@ Use this command to run the exsclaim pipeline. To run, type in:
 ```
 $ exsclaim run /path/to/query.json [-t]
 ```
-Where /path/to/query.json is the path (absolute or relative) to a [[Query JSON|Query-JSON]] file. -t is an optional flag for specify which tools to include in the pipeline. Omitting -t includes all tools ([[JournalScraper|JournalScraper]], [[CaptionDistributor|CaptionDistributor]], and [[FigureSeparator|FigureSeparator]]). Otherwise, include the first letter of each tool you wish to use. This is order and case insensitive. For example, if you want to use the JournalScraper and FigureSeparator:
+Where /path/to/query.json is the path (absolute or relative) to a [Query JSON](https://github.com/MaterialEyes/exsclaim/wiki/JSON-Schema#query-json-) file. -t is an optional flag for specify which tools to include in the pipeline. Omitting -t includes all tools ([[JournalScraper|JournalScraper]], [[CaptionDistributor|CaptionDistributor]], and [[FigureSeparator|FigureSeparator]]). Otherwise, include the first letter of each tool you wish to use. This is order and case insensitive. For example, if you want to use the JournalScraper and FigureSeparator:
 ```
 $ exsclaim run query.json -t jf
 ```
