@@ -10,7 +10,7 @@ To use the UI, open a command line interpreter (bash, zsh, Windows PowerShell, e
 $ exsclaim view
 ```
 Use this command to run the [[User Interface|User-Interface]]. Optional flags include:
- - configuration (-c): Path to an INI configuration file, containing username and password for database
+ - configuration (-c): Path to an INI configuration file ([example](https://github.com/MaterialEyes/exsclaim/blob/master/exsclaim/utilities/database.ini) -- you may need to add a password to postgres user or desire to change name and password of user under exsclaim heading), containing username and password for database
  - bind (-b): If included, will make supplied configuration file the new default configuration file
  - initialize (-i): If included, will try to create database and user included in configuration file
 
