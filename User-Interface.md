@@ -25,6 +25,8 @@ $ exsclaim view
 
 Then navigate to your preferred web browser and go to http://127.0.0.1:8000/
 
+![Screenshot of EXSCLAIM user interface. Search form on left of screen and grid of image results on the right.](https://drive.google.com/uc?export=view&id=1OGPrMwld_9fYPlYh50PV7JowIzP52nha)
+
 ## Troubleshooting
 
 If you get an error like `django.db.utils.ProgrammingError: permission denied for relation django_migrations` or `psycopg2.OperationalError: fe_sendauth: no password supplied`, your default postgres user probably requires a password. Create a file like [database.ini]() with the correct information. Now try:
